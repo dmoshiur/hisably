@@ -56,5 +56,5 @@ jobs:
           if gh release view "$RELEASE_TAG" >/dev/null 2>&1; then
             gh release upload "$RELEASE_TAG" "$APK" --clobber
           else
-            gh release create "$RELEASE_TAG" "$APK" --title "Hisably Android $RELEASE_TAG" --notes "Hisably Android prototype built from $GITHUB_SHA. Install the APK on an Android device."
+            gh release create "$RELEASE_TAG" "$APK" --target "$GITHUB_SHA" --title "Hisably Android $RELEASE_TAG" --notes "Hisably Android prototype built from $GITHUB_SHA. Install the APK on an Android device."
           fi
