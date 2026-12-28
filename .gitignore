@@ -1,0 +1,33 @@
+# Dependencies and builds
+node_modules/
+.next/
+out/
+coverage/
+*.log
+*.tsbuildinfo
+
+# Local environment and databases — never commit credentials or user data
+.env
+.env.local
+.env.*.local
+.env.*
+!.env.example
+data/
+*.db
+*.db-shm
+*.db-wal
+
+# Phone builds
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+android/.cxx/
+android/app/src/main/assets/public/
+*.apk
+*.aab
+
+# Editor and OS
+.DS_Store
+.vscode/
+.idea/
