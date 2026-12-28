@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { authClient, type SessionUser } from "@/lib/auth-client";
 import { HisablyLocalDB } from "@/lib/offline-db";
@@ -324,7 +325,10 @@ export function HisablyApp({ user, onlineSession, onSignedOut }: { user: Session
   return (
     <div className="app">
       <header className="top">
-        <div><div className="brand">Hisably<span>.</span></div><div className="tag">Your Money. Your Control.</div></div>
+        <div className="brand-lockup">
+          <Image src="/icon-192.png" alt="Hisably logo" width={56} height={56} className="brand-logo" unoptimized />
+          <div><div className="brand">Hisably<span>.</span></div><div className="tag">Your Money. Your Control.</div></div>
+        </div>
         <div className="top-actions">
           <button className="sync-btn" data-state={status.state} onClick={syncNow} title={syncTitle}><span className="sync-dot" /><span className="sync-label">{syncLabel}</span></button>
           <button className="icon-btn" id="themeBtn" aria-label="Toggle theme" onClick={toggleTheme}>{settings.theme === "dark" ? "☀" : "☾"}</button>
@@ -393,7 +397,10 @@ export function HisablyApp({ user, onlineSession, onSignedOut }: { user: Session
           <div className="panel"><div className="notice">Records are stored in this app&apos;s private IndexedDB database. When online, authenticated changes sync to Turso. Clearing app data can erase local copies, so export backups regularly.</div></div>
           <div className="section-head"><h2>Danger Zone</h2></div>
           <div className="panel"><button className="danger-btn full" onClick={clearData}>Delete All App Data</button></div>
-          <p className="muted small" style={{ textAlign: "center", marginTop: 22 }}>Hisably v0.1 · Offline-first money manager</p>
+          <p className="app-footer muted small">
+            <Image src="/icon-192.png" alt="" width={20} height={20} className="footer-logo" unoptimized />
+            <span>Hisably v0.1 · Offline-first money manager</span>
+          </p>
         </section>
       </main>
 

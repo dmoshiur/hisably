@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   applicationName: "Hisably",
   appleWebApp: { capable: true, title: "Hisably", statusBarStyle: "default" },
-  icons: { icon: "/icon.svg", apple: "/icon-192.png" },
+  icons: { icon: "/icon-512.png", apple: "/icon-192.png" },
 };
 
 export const viewport: Viewport = {

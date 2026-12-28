@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { FormEvent, useEffect, useState } from "react";
 import { authClient, type SessionUser } from "@/lib/auth-client";
 
@@ -72,7 +73,7 @@ export function AuthScreen({ onAuthenticated }: { onAuthenticated: (user: Sessio
   return (
     <main className="auth-shell">
       <section className="auth-card" aria-labelledby="auth-title">
-        <div className="auth-logo">H</div>
+        <Image src="/hisably-logo.png" alt="Hisably logo" width={96} height={96} className="auth-logo" unoptimized />
         <h1 id="auth-title">Welcome to Hisably</h1>
         <p className="subtitle">Your money, your control. Sign in to sync your records securely, or use them offline after your first visit.</p>
         <div className="auth-tabs" role="tablist" aria-label="Account access">

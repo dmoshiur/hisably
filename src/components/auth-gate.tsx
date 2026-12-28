@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useSession, type SessionUser } from "@/lib/auth-client";
 import { AuthScreen } from "./auth-screen";
@@ -50,7 +51,12 @@ export function AuthGate() {
   }
 
   if (!ready || (isPending && !session && !manualUser && typeof navigator !== "undefined" && navigator.onLine)) {
-    return <div className="loading-screen">Opening Hisably…</div>;
+    return (
+      <div className="loading-screen">
+        <Image src="/icon-192.png" alt="Hisably logo" width={72} height={72} className="loading-logo" unoptimized />
+        <span>Opening Hisably…</span>
+      </div>
+    );
   }
 
   const offline = typeof navigator !== "undefined" && !navigator.onLine;
