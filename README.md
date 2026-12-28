@@ -119,7 +119,7 @@ HISABLY_APP_URL=https://your-app.vercel.app npm run phone:apk
 
 For a GitHub release:
 
-1. The workflow falls back to `https://hisably-armx-ai.vercel.app`, the current production alias. If you deploy to a different URL later, open **Settings → Secrets and variables → Actions → Variables** and add or update `HISABLY_APP_URL` with that HTTPS URL (this is a public app URL, not a secret). The deployment must be publicly accessible; Vercel SSO protection must be disabled or an approved custom domain must be used.
+1. The workflow falls back to `https://hisably-blond.vercel.app`, the verified public production domain. If you deploy to a different URL later, open **Settings → Secrets and variables → Actions → Variables** and add or update `HISABLY_APP_URL` with that HTTPS URL (this is a public app URL, not a secret). The deployment must be publicly accessible; Vercel SSO protection must be disabled or an approved custom domain must be used.
 2. Open **Actions → Build Hisably phone release → Run workflow** on the app branch. The workflow builds the web app, syncs Capacitor, assembles a debug APK, and creates or updates a `phone-<commit-sha>` GitHub release with the APK.
 3. Download the APK from that release and install it on an Android device. The first online launch is needed to load and cache the app shell; subsequent offline use depends on the PWA/service-worker cache and the local IndexedDB data.
 
