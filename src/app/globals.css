@@ -121,6 +121,7 @@ a { color: inherit; }
 body.dark .notice { color: #8ce5b8; }
 .account-card { display: flex; align-items: center; gap: 12px; }
 .avatar { display: grid; place-items: center; width: 44px; height: 44px; flex: 0 0 auto; border-radius: 15px; background: var(--green-soft); color: var(--green); font-size: 19px; font-weight: 800; }
+.avatar-logo { width: 44px; height: 44px; border-radius: 15px; object-fit: cover; }
 .account-card strong { display: block; font-size: 14px; }
 .account-card small { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; word-break: break-word; }
 .toast { position: fixed; z-index: 20; right: 16px; bottom: 94px; left: 16px; max-width: 500px; margin: auto; padding: 13px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--navy); color: #fff; box-shadow: var(--shadow); font-size: 13px; text-align: center; animation: enter .18s ease-out; }

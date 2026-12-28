@@ -386,7 +386,7 @@ export function HisablyApp({ user, onlineSession, onSignedOut }: { user: Session
 
         <section className={`page ${page === "settings" ? "active" : ""}`} id="settings">
           <div className="section-head"><h2>Settings & Backup</h2></div>
-          <div className="panel"><div className="account-card"><div className="avatar">{user.name?.charAt(0).toUpperCase() || "H"}</div><div><strong>{user.name || "Hisably user"}</strong><small>{user.email}</small></div></div><div style={{ height: 14 }} /><button className="secondary full" onClick={signOut}>Sign out</button></div>
+          <div className="panel"><div className="account-card"><div className="avatar">{user.name ? user.name.charAt(0).toUpperCase() : <Image src="/hisably-logo.png" alt="Hisably logo" width={44} height={44} className="avatar-logo" unoptimized />}</div><div><strong>{user.name || "Hisably user"}</strong><small>{user.email}</small></div></div><div style={{ height: 14 }} /><button className="secondary full" onClick={signOut}>Sign out</button></div>
           <div className="section-head"><h2>Cloud Sync</h2></div>
           <div className="panel"><div className="notice">{onlineSession ? "Your records sync to your private Turso database when you are online." : "You are using the last signed-in profile offline. Sign in again online to sync."}</div><p className="muted small">{status.message || syncTitle}</p><button className="secondary full" onClick={syncNow} disabled={!online || status.state === "syncing"}>{status.state === "syncing" ? "Syncing…" : "Sync now"}</button></div>
           <div className="section-head"><h2>Opening Balance (৳)</h2></div>
