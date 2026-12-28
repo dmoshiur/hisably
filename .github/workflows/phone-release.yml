@@ -28,7 +28,7 @@ jobs:
         run: npm run build:web
       - name: Sync Android project
         env:
-          HISABLY_APP_URL: ${{ vars.HISABLY_APP_URL || 'https://hisably-hwuryusve-armx-ai.vercel.app' }}
+          HISABLY_APP_URL: ${{ vars.HISABLY_APP_URL || 'https://hisably-armx-ai.vercel.app' }}
         run: |
           if [ -z "$HISABLY_APP_URL" ]; then
             echo "Set the HISABLY_APP_URL repository variable to the deployed HTTPS URL."
