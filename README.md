@@ -65,6 +65,8 @@ npm test
 npm run build
 ```
 
+`npm run build` runs the idempotent database migration before compiling. Use `npm run build:web` when you only want to compile the web/phone shell without touching the database.
+
 ## Google sign-in setup
 
 Better Auth's Google provider is enabled when both `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` are present. Create a **Web application** OAuth client in Google Cloud Console, then configure:

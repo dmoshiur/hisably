@@ -5,12 +5,13 @@
   "description": "Hisably — offline-first personal money manager with Turso sync",
   "scripts": {
     "dev": "next dev --hostname 0.0.0.0 --port 3000",
-    "build": "next build",
+    "build": "npm run db:migrate && next build",
+    "build:web": "next build",
     "start": "next start --hostname 0.0.0.0 --port 3000",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
     "db:migrate": "node --env-file-if-exists=.env.local scripts/migrate.mjs",
-    "phone:sync": "npm run build && cap sync android",
+    "phone:sync": "npm run build:web && cap sync android",
     "phone:apk": "npm run phone:sync && cd android && ./gradlew assembleDebug",
     "test": "node --import tsx --test tests/*.test.ts"
   },

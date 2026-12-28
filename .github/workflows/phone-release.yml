@@ -25,7 +25,7 @@ jobs:
           # Runtime auth and data stay on the deployed Vercel application.
           TURSO_DATABASE_URL: libsql://build-placeholder.turso.io
           BETTER_AUTH_SECRET: build-only-secret-not-used-at-runtime-1234567890
-        run: npm run build
+        run: npm run build:web
       - name: Sync Android project
         env:
           HISABLY_APP_URL: ${{ vars.HISABLY_APP_URL || 'https://hisably-hwuryusve-armx-ai.vercel.app' }}
