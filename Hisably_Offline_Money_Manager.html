@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#142b38">
+<title>Hisably — Your Money. Your Control.</title>
+<style>
+:root{--bg:#f3f6f8;--surface:#fff;--surface2:#edf2f4;--text:#17252d;--muted:#71808a;--line:#e3e9ec;--navy:#142b38;--green:#16a36a;--green-soft:#e4f6ed;--red:#d95757;--red-soft:#fff0f0;--amber:#bd8528;--shadow:0 8px 28px rgba(20,43,56,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}body.dark{--bg:#101a20;--surface:#19272f;--surface2:#22343e;--text:#edf4f6;--muted:#a2b2ba;--line:#2b3d46;--navy:#0c171d;--green-soft:#173d30;--red-soft:#462829;--shadow:0 8px 28px rgba(0,0,0,.2)}
+button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:760px;margin:auto;min-height:100vh;padding-bottom:88px}.top{padding:22px 18px 16px;display:flex;align-items:center;justify-content:space-between}.brand{font-size:22px;font-weight:850;letter-spacing:-.7px}.tag{font-size:11px;color:var(--muted);margin-top:2px}.iconbtn{border:1px solid var(--line);background:var(--surface);color:var(--text);width:42px;height:42px;border-radius:14px;font-size:18px}.page{display:none;padding:0 16px 20px}.page.active{display:block}.balance{background:linear-gradient(135deg,#142b38,#214b55);color:white;border-radius:23px;padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden}.balance:after{content:"";position:absolute;width:180px;height:180px;border:1px solid #ffffff20;border-radius:50%;right:-60px;top:-75px;box-shadow:0 0 0 22px #ffffff08,0 0 0 45px #ffffff05}.balance-label{font-size:12px;color:#c5d5da}.balance-value{font-size:34px;font-weight:800;letter-spacing:-1px;margin:7px 0 18px}.balance-foot{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid #ffffff25;padding-top:14px}.balance-foot small{display:block;color:#c5d5da;font-size:11px;margin-bottom:5px}.balance-foot strong{font-size:17px}.green{color:#65dfa5!important}.red{color:#ff9c9c!important}.section-head{display:flex;align-items:center;justify-content:space-between;margin:23px 2px 12px}.section-head h2{font-size:16px;margin:0}.muted{color:var(--muted)}.small{font-size:12px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat,.panel{background:var(--surface);border:1px solid var(--line);border-radius:17px;padding:15px;box-shadow:var(--shadow)}.stat .ico{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--surface2);margin-bottom:10px}.stat label{font-size:11px;color:var(--muted)}.stat strong{display:block;font-size:19px;margin-top:4px}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}.action{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:15px;padding:13px 5px;font-size:12px;font-weight:650}.action b{display:block;font-size:22px;margin-bottom:5px;color:var(--green)}.tx{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid var(--line)}.tx:last-child{border:0}.txicon{width:39px;height:39px;border-radius:13px;background:var(--surface2);display:grid;place-items:center;font-size:17px;flex-shrink:0}.txmain{flex:1;min-width:0}.txmain strong{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.txmain small{font-size:11px;color:var(--muted)}.amount{font-weight:750;font-size:13px;white-space:nowrap}.pos{color:var(--green)}.neg{color:var(--red)}.nav{position:fixed;bottom:0;left:0;right:0;background:var(--surface);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:8px max(8px,env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom));}.navinner{width:min(760px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:4px}.nav button{border:0;background:transparent;color:var(--muted);padding:7px 2px;font-size:10px;border-radius:12px}.nav button span{display:block;font-size:19px;margin-bottom:3px}.nav button.active{color:var(--green);background:var(--green-soft);font-weight:750}.primary{background:var(--green);color:white;border:0;border-radius:13px;padding:13px 16px;font-weight:750}.secondary{background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-weight:650}.full{width:100%}.field{margin:13px 0}.field label{display:block;font-size:12px;color:var(--muted);margin-bottom:7px;font-weight:650}.field input,.field select,.field textarea,.search{width:100%;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:12px;padding:13px;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--green)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pillrow{display:flex;gap:7px;overflow:auto;padding-bottom:5px}.pill{border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:8px 12px;border-radius:30px;white-space:nowrap;font-size:12px}.pill.active{background:var(--green-soft);color:var(--green);border-color:#9ed9ba;font-weight:750}.empty{text-align:center;padding:28px 10px;color:var(--muted);font-size:13px}.personrow{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}.personrow:last-child{border:0}.personrow strong{font-size:13px}.personrow small{display:block;color:var(--muted);margin-top:3px}.toolbar{display:flex;gap:8px;align-items:center}.toolbar .search{flex:1}.modalback{display:none;position:fixed;inset:0;background:#0008;z-index:10;align-items:flex-end;justify-content:center}.modalback.show{display:flex}.modal{background:var(--bg);color:var(--text);width:min(600px,100%);max-height:92vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 18px calc(24px + env(safe-area-inset-bottom))}.modalhead{display:flex;justify-content:space-between;align-items:center}.modalhead h2{font-size:18px;margin:0}.close{border:0;background:var(--surface2);color:var(--text);border-radius:10px;width:35px;height:35px;font-size:18px}.notice{background:var(--green-soft);color:var(--green);padding:11px 13px;border-radius:12px;font-size:12px;line-height:1.5}.danger{color:var(--red)}.hidden{display:none!important}
+@media(min-width:600px){.page{padding-left:22px;padding-right:22px}.top{padding-left:24px;padding-right:24px}.stats{grid-template-columns:repeat(4,1fr)}.actions{grid-template-columns:repeat(6,1fr)}.modalback{align-items:center}.modal{border-radius:22px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div><div class="brand">Hisably<span style="color:var(--green)">.</span></div><div class="tag">Your Money. Your Control.</div></div><button class="iconbtn" id="themeBtn" aria-label="Toggle theme">☾</button></header>
+
+<main>
+<section class="page active" id="home">
+ <div class="balance">
+  <div class="balance-label">AVAILABLE BALANCE</div><div class="balance-value" id="balance">৳ 0.00</div>
+  <div class="balance-foot"><div><small>Total Income</small><strong class="green" id="incomeTotal">৳ 0</strong></div><div><small>Total Expense</small><strong class="red" id="expenseTotal">৳ 0</strong></div></div>
+ </div>
+ <div class="section-head"><h2>Money Overview</h2><span class="muted small">All-time</span></div>
+ <div class="stats">
+  <div class="stat"><div class="ico">↙</div><label>Money to Receive</label><strong id="receivable">৳ 0</strong></div>
+  <div class="stat"><div class="ico">↗</div><label>Money to Pay</label><strong id="payable">৳ 0</strong></div>
+ </div>
+ <div class="section-head"><h2>Quick Actions</h2></div>
+ <div class="actions">
+  <button class="action" data-add="income"><b>＋</b>Income</button>
+  <button class="action" data-add="expense"><b>−</b>Expense</button>
+  <button class="action" data-add="lend"><b>↙</b>Give</button>
+  <button class="action" data-add="borrow"><b>↗</b>Borrow</button>
+  <button class="action" data-add="receive"><b>✓</b>Receive</button>
+  <button class="action" data-add="repay"><b>↗</b>Repay</button>
+ </div>
+ <div class="section-head"><h2>Recent Transactions</h2><button class="secondary" data-page="transactions">See all</button></div>
+ <div class="panel" id="recent"></div>
+</section>
+
+<section class="page" id="transactions">
+ <div class="section-head"><h2>Transactions</h2><button class="primary" id="addNew">＋ Add New</button></div>
+ <input class="search" id="searchTx" placeholder="Search note, person or category…">
+ <div class="pillrow" style="margin:12px 0" id="filters">
+  <button class="pill active" data-filter="all">All</button><button class="pill" data-filter="income">Income</button><button class="pill" data-filter="expense">Expense</button><button class="pill" data-filter="lend">Given</button><button class="pill" data-filter="borrow">Borrowed</button><button class="pill" data-filter="receive">Received</button><button class="pill" data-filter="repay">Repaid</button>
+ </div>
+ <div class="panel" id="allTransactions"></div>
+</section>
+
+<section class="page" id="people">
+ <div class="section-head"><h2>People & Due</h2><button class="primary" id="addPerson">＋ Person</button></div>
+ <div class="stats" style="margin-bottom:14px"><div class="stat"><label>Total to Receive</label><strong id="peopleReceivable">৳ 0</strong></div><div class="stat"><label>Total to Pay</label><strong id="peoplePayable">৳ 0</strong></div></div>
+ <div class="panel" id="peopleList"></div>
+ <p class="muted small">People appear here when you record a transaction with their name.</p>
+</section>
+
+<section class="page" id="reports">
+ <div class="section-head"><h2>Reports</h2></div>
+ <div class="panel" id="reportSummary"></div>
+ <div class="section-head"><h2>Transaction Breakdown</h2></div>
+ <div class="panel" id="breakdown"></div>
+</section>
+
+<section class="page" id="settings">
+ <div class="section-head"><h2>Settings & Backup</h2></div>
+ <div class="panel">
+  <div class="field"><label>Opening Balance (৳)</label><input id="openingBalance" type="number" min="0" step="0.01" placeholder="0"></div>
+  <button class="primary full" id="saveOpening">Save Opening Balance</button>
+ </div>
+ <div class="section-head"><h2>Data Backup</h2></div>
+ <div class="panel">
+  <p class="muted small">Export a backup file regularly. Keep it somewhere safe. Import it to restore your records on this phone or another device.</p>
+  <button class="secondary full" id="exportBtn">↓ Export Backup (JSON)</button>
+  <div style="height:9px"></div>
+  <button class="secondary full" id="importBtn">↑ Import Backup (JSON)</button><input type="file" id="importFile" accept=".json,application/json" class="hidden">
+ </div>
+ <div class="section-head"><h2>Privacy</h2></div>
+ <div class="panel"><div class="notice">Your records are stored in this app's local browser storage. They are not uploaded to a server. Clearing app/WebView data can erase them, so export backups regularly.</div></div>
+ <div class="section-head"><h2>Danger Zone</h2></div>
+ <div class="panel"><button class="secondary full danger" id="clearData">Delete All App Data</button></div>
+ <p class="muted small" style="text-align:center;margin-top:22px">Hisably v1.0 · Offline Money Manager</p>
+</section>
+</main>
+
+<nav class="nav"><div class="navinner">
+ <button class="active" data-page="home"><span>⌂</span>Home</button>
+ <button data-page="transactions"><span>▤</span>History</button>
+ <button data-page="people"><span>♙</span>People</button>
+ <button data-page="reports"><span>▥</span>Reports</button>
+</div></nav>
+</div>
+
+<div class="modalback" id="txModal"><div class="modal">
+ <div class="modalhead"><h2 id="modalTitle">Add Transaction</h2><button class="close" id="closeModal">×</button></div>
+ <form id="txForm">
+  <div class="field"><label>Transaction Type</label><select id="type" required>
+   <option value="income">Income — টাকা পেয়েছি</option><option value="expense">Expense — খরচ করেছি</option><option value="lend">Given — কাউকে টাকা দিয়েছি</option><option value="borrow">Borrowed — কারও কাছ থেকে নিয়েছি</option><option value="receive">Received — পাওনা টাকা ফেরত পেয়েছি</option><option value="repay">Repaid — ধার/দেনা পরিশোধ করেছি</option>
+  </select></div>
+  <div class="field"><label>Amount (৳) *</label><input id="amount" type="number" min="0.01" step="0.01" required placeholder="Enter amount"></div>
+  <div class="field" id="personField"><label>Person Name</label><input id="person" placeholder="Who is involved?"></div>
+  <div class="formgrid"><div class="field"><label>Category</label><input id="category" placeholder="e.g. Food, Salary"></div><div class="field"><label>Date</label><input id="date" type="date" required></div></div>
+  <div class="field"><label>Note (optional)</label><textarea id="note" rows="2" placeholder="Add a short note…"></textarea></div>
+  <button class="primary full" type="submit">Save Transaction</button>
+ </form>
+</div></div>
+
+<div class="modalback" id="personModal"><div class="modal">
+ <div class="modalhead"><h2>Add Person</h2><button class="close" id="closePerson">×</button></div>
+ <form id="personForm"><div class="field"><label>Person Name *</label><input id="newPersonName" required placeholder="Enter name"></div><div class="field"><label>Phone (optional)</label><input id="newPersonPhone" placeholder="Phone number"></div><button class="primary full">Save Person</button></form>
+</div></div>
+
+<script>
+(function(){
+const $=id=>document.getElementById(id), KEY='hisably_v1_data', THEME='hisably_theme';
+let data={opening:0,transactions:[],people:[]},filter='all';
+const labels={income:'Income',expense:'Expense',lend:'Given',borrow:'Borrowed',receive:'Received',repay:'Repaid'};
+const icons={income:'＋',expense:'−',lend:'↙',borrow:'↗',receive:'✓',repay:'↗'};
+const money=n=>'৳ '+Number(n||0).toLocaleString('en-BD',{minimumFractionDigits:2,maximumFractionDigits:2});
+const today=()=>new Date().toISOString().slice(0,10);
+function load(){try{const saved=JSON.parse(localStorage.getItem(KEY));if(saved&&Array.isArray(saved.transactions))data={opening:Number(saved.opening)||0,transactions:saved.transactions,people:Array.isArray(saved.people)?saved.people:[]};}catch(e){}}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));}
+function totals(){let t={income:0,expense:0,lend:0,borrow:0,receive:0,repay:0};data.transactions.forEach(x=>{if(t[x.type]!==undefined)t[x.type]+=Number(x.amount)||0});return {...t,balance:data.opening+t.income+t.borrow+t.receive-t.expense-t.lend-t.repay,receivable:t.lend-t.receive,payable:t.borrow-t.repay};}
+function txTitle(x){return x.note||x.category||labels[x.type]||'Transaction'}
+function row(x){let sign=['income','borrow','receive'].includes(x.type)?'+':'−';let cls=sign==='+'?'pos':'neg';return `<div class="tx"><div class="txicon">${icons[x.type]||'•'}</div><div class="txmain"><strong>${esc(txTitle(x))}</strong><small>${esc(x.person||x.category||labels[x.type])} · ${esc(x.date||'')}</small></div><div class="amount ${cls}">${sign}${money(x.amount)}</div></div>`}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function render(){
+ const t=totals();$('balance').textContent=money(t.balance);$('incomeTotal').textContent=money(t.income);$('expenseTotal').textContent=money(t.expense);$('receivable').textContent=money(t.receivable);$('payable').textContent=money(t.payable);$('peopleReceivable').textContent=money(t.receivable);$('peoplePayable').textContent=money(t.payable);
+ const recent=[...data.transactions].sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0)).slice(0,5);$('recent').innerHTML=recent.length?recent.map(row).join(''):'<div class="empty">No transactions yet.<br>Add your first income or expense.</div>';
+ const q=$('searchTx').value.toLowerCase();let list=[...data.transactions].filter(x=>(filter==='all'||x.type===filter)&&[x.note,x.person,x.category,x.type].join(' ').toLowerCase().includes(q)).sort((a,b)=>(b.date||'').localeCompare(a.date||'')||(b.created||0)-(a.created||0));$('allTransactions').innerHTML=list.length?list.map(row).join(''):'<div class="empty">No matching transactions found.</div>';
+ let peopleMap={};data.transactions.forEach(x=>{if(!x.person)return;if(!peopleMap[x.person])peopleMap[x.person]={receive:0,pay:0};if(x.type==='lend')peopleMap[x.person].receive+=+x.amount;if(x.type==='receive')peopleMap[x.person].receive-=+x.amount;if(x.type==='borrow')peopleMap[x.person].pay+=+x.amount;if(x.type==='repay')peopleMap[x.person].pay-=+x.amount});
+ const phtml=Object.entries(peopleMap).filter(([n,v])=>Math.abs(v.receive)>.001||Math.abs(v.pay)>.001).map(([n,v])=>`<div class="personrow"><div><strong>${esc(n)}</strong><small>To receive: ${money(v.receive)} · To pay: ${money(v.pay)}</small></div><span class="amount">${money(v.receive-v.pay)}</span></div>`).join('');$('peopleList').innerHTML=phtml||'<div class="empty">No outstanding dues. Add a transaction with a person name to track dues.</div>';
+ $('reportSummary').innerHTML=`<div class="personrow"><strong>Opening balance</strong><b>${money(data.opening)}</b></div><div class="personrow"><strong>Total income</strong><b class="pos">${money(t.income)}</b></div><div class="personrow"><strong>Total expense</strong><b class="neg">${money(t.expense)}</b></div><div class="personrow"><strong>Available balance</strong><b>${money(t.balance)}</b></div><div class="personrow"><strong>Net receivable</strong><b>${money(t.receivable)}</b></div><div class="personrow"><strong>Net payable</strong><b>${money(t.payable)}</b></div>`;
+ $('breakdown').innerHTML=Object.keys(labels).map(k=>`<div class="personrow"><span>${labels[k]}</span><b>${money(t[k])}</b></div>`).join('');
+ $('openingBalance').value=data.opening;
+}
+function showPage(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='settings')$('openingBalance').value=data.opening;}
+document.querySelectorAll('[data-page]').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function openTx(type='income'){ $('txForm').reset();$('type').value=type;$('date').value=today();$('modalTitle').textContent='Add '+labels[type];$('txModal').classList.add('show');$('amount').focus();}
+document.querySelectorAll('[data-add]').forEach(b=>b.addEventListener('click',()=>openTx(b.dataset.add)));
+$('addNew').onclick=()=>openTx();$('closeModal').onclick=()=>$('txModal').classList.remove('show');
+$('type').onchange=()=>{$('modalTitle').textContent='Add '+labels[$('type').value];};
+$('txForm').onsubmit=e=>{e.preventDefault();const amount=Number($('amount').value);if(!(amount>0))return alert('Enter an amount greater than zero.');const type=$('type').value;const person=$('person').value.trim();if(['lend','borrow','receive','repay'].includes(type)&&!person)return alert('Please enter the person name for this transaction.');if(['receive','repay'].includes(type)){const due=personDue(person,type==='receive'?'receivable':'payable');if(amount>due+.001&&!confirm('This amount is greater than the recorded due for this person. Save anyway?'))return;}data.transactions.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),type,amount,person,category:$('category').value.trim(),date:$('date').value,note:$('note').value.trim(),created:Date.now()});if(person&&!data.people.some(p=>p.name.toLowerCase()===person.toLowerCase()))data.people.push({name:person,phone:''});save();$('txModal').classList.remove('show');render();};
+function personDue(name,kind){let n=0;data.transactions.filter(x=>x.person.toLowerCase()===name.toLowerCase()).forEach(x=>{if(kind==='receivable'){if(x.type==='lend')n+=+x.amount;if(x.type==='receive')n-=+x.amount;}else{if(x.type==='borrow')n+=+x.amount;if(x.type==='repay')n-=+x.amount;}});return Math.max(0,n);}
+$('searchTx').oninput=render;
+$('filters').onclick=e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter=b.dataset.filter;document.querySelectorAll('.pill').forEach(x=>x.classList.toggle('active',x===b));render();};
+$('addPerson').onclick=()=>$('personModal').classList.add('show');$('closePerson').onclick=()=>$('personModal').classList.remove('show');
+$('personForm').onsubmit=e=>{e.preventDefault();let name=$('newPersonName').value.trim();if(!name)return;if(data.people.some(p=>p.name.toLowerCase()===name.toLowerCase()))return alert('This person is already saved.');data.people.push({name,phone:$('newPersonPhone').value.trim()});save();$('personModal').classList.remove('show');$('personForm').reset();alert('Person saved. Add a transaction with this name to record their balance.');};
+$('saveOpening').onclick=()=>{let v=Number($('openingBalance').value);if(!Number.isFinite(v)||v<0)return alert('Enter a valid opening balance.');data.opening=v;save();render();alert('Opening balance saved.');};
+$('themeBtn').onclick=()=>{document.body.classList.toggle('dark');localStorage.setItem(THEME,document.body.classList.contains('dark')?'dark':'light');$('themeBtn').textContent=document.body.classList.contains('dark')?'☀':'☾';};
+$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({...data,exportedAt:new Date().toISOString(),app:'Hisably'},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='hisably-backup-'+today()+'.json';a.click();URL.revokeObjectURL(url);};
+$('importBtn').onclick=()=>$('importFile').click();
+$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const v=JSON.parse(await f.text());if(!v||!Array.isArray(v.transactions)||!Number.isFinite(Number(v.opening)))throw Error();if(!confirm('Importing will replace the current Hisably data. Continue?'))return;data={opening:Number(v.opening),transactions:v.transactions,people:Array.isArray(v.people)?v.people:[]};save();render();alert('Backup restored successfully.');}catch(err){alert('Invalid Hisably backup file.');}e.target.value='';};
+$('clearData').onclick=()=>{if(confirm('Delete ALL Hisably transactions, people and opening balance from this app? Export a backup first if needed.')){data={opening:0,transactions:[],people:[]};save();render();alert('All app data cleared.');}};
+load();if(localStorage.getItem(THEME)==='dark'){document.body.classList.add('dark');$('themeBtn').textContent='☀';}render();
+})();
+</script>
+</body>
+</html>
